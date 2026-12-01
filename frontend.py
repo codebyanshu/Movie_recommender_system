@@ -21,7 +21,7 @@ try:
             else:
                 st.warning("No recommendations were found for this movie.")
 except FileNotFoundError as error:
-    st.error("Add tmdb_5000_movies.csv and tmdb_5000_credits.csv to the project root.")
+    st.error("The movie.pkl and similarity.pkl model files must be in the project root.")
     st.caption(str(error))
 except Exception as error:
     st.error("The recommendation system could not be initialized.")
