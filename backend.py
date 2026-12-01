@@ -1,15 +1,19 @@
 import ast
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
 from nltk.stem.porter import PorterStemmer
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+_PROJECT_DIR = Path(__file__).resolve().parent
+
 
 @st.cache_resource(show_spinner="Preparing movie recommendation model...")
 def load_recommender():
-    movies = pd.read_csv("tmdb_5000_movies.csv")
-    credits = pd.read_csv("tmdb_5000_credits.csv")
+    movies = pd.read_csv(_PROJECT_DIR / "tmdb_5000_movies.csv")
+    credits = pd.read_csv(_PROJECT_DIR / "tmdb_5000_credits.csv")
 
     # Preserve the merge and preprocessing used in main.ipynb.
     movies = movies.merge(credits, on="title")
